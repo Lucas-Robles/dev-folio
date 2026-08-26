@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title> Portfólio de um Dev | Lucas </title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: DevFolio
+  * Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+  <style>
+
+    /* ===== CSS DOS CARDS DE SERVIÇOS ===== */
+
+    .flip-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .flip-service-card {
+      overflow: visible;
+      width: 100%;
+      max-width: 250px;
+      height: 300px;
+      perspective: 1000px;
+    }
+
+    .flip-service-card .flip-content {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 300ms;
+      box-shadow: 0px 0px 10px 1px #000000ee;
+      border-radius: 5px;
+    }
+
+    .flip-service-card:hover .flip-content {
+      transform: rotateY(180deg);
+    }
+
+    .flip-service-card .flip-front,
+    .flip-service-card .flip-back {
+      background-color: #151515;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .flip-service-card .flip-back {
+      justify-content: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .flip-service-card .flip-back::before {
+      position: absolute;
+      content: '';
+      display: block;
+      width: 160px;
+      height: 160%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #ff9966,
+        #ff9966,
+        #ff9966,
+        #ff9966,
+        transparent
+      );
+      animation: flip_services_rotation 5000ms infinite linear;
+    }
+
+    .flip-service-card .flip-back-content {
+      position: absolute;
+      width: 97%;
+      height: 97%;
+      background-color: #151515;
+      border-radius: 5px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .flip-service-card .flip-back-content i {
+      font-size: 42px;
+    }
+
+    .flip-service-card .flip-back-content strong {
+      font-size: 18px;
+    }
+
+    .flip-service-card .flip-back-content span {
+      color: #ffffff99;
+      font-size: 11px;
+    }
+
+    @keyframes flip_services_rotation {
+      0% {
+        transform: rotateZ(0deg);
+      }
+
+      100% {
+        transform: rotateZ(360deg);
+      }
+    }
+
+    .flip-service-card .flip-front {
+      transform: rotateY(180deg);
+      color: white;
+    }
+
+    .flip-service-card .flip-front-content {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-service-card .flip-badge {
+      background-color: #00000055;
+      padding: 2px 10px;
+      border-radius: 10px;
+      backdrop-filter: blur(2px);
+      width: fit-content;
+      font-size: 11px;
+    }
+
+    .flip-service-card .flip-description {
+      box-shadow: 0px 0px 10px 5px #4e414188;
+      width: 100%;
+      padding: 10px;
+      background-color: #8d535399;
+      backdrop-filter: blur(5px);
+      border-radius: 5px;
+    }
+
+    .flip-service-card .flip-title {
+      font-size: 14px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .flip-service-card .flip-title i {
+      font-size: 15px;
+    }
+
+    .flip-service-card .flip-description-text {
+      color: #ffffffcc;
+      margin: 7px 0 0;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .flip-service-card .flip-card-footer {
+      color: #ffffff88;
+      margin-top: 7px;
+      margin-bottom: 0;
+      font-size: 8px;
+    }
+
+    .flip-service-card .flip-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .flip-service-card .flip-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background-color: #ffbb66;
+      position: absolute;
+      filter: blur(15px);
+      animation: flip_services_floating 2600ms infinite linear;
+    }
+
+    .flip-service-card .flip-circle-bottom {
+      background-color: #ff8866;
+      left: 50px;
+      top: 150px;
+      width: 150px;
+      height: 150px;
+      animation-delay: -800ms;
+    }
+
+    .flip-service-card .flip-circle-right {
+      background-color: #ff2233;
+      right: 15px;
+      top: 30px;
+      width: 30px;
+      height: 30px;
+      animation-delay: -1800ms;
+    }
+
+    .flip-service-card .flip-circle-top {
+      background-color: #ffbb66;
+      left: 160px;
+      top: 100px;
+      width: 55px;
+      height: 55px;
+      animation-delay: -1200ms;
+    }
+
+    @keyframes flip_services_floating {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @media (max-width: 991px) {
+      .flip-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 575px) {
+      .flip-services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.png" alt=""> -->
+        <h1 class="sitename"> Projetos, códigos e soluções por Lucas </h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Início<br></a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#services">Serviços</a></li>
+          <li><a href="#portfolio">Portifólio</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="assets/img/hero-img.jpg" alt="" data-aos="fade-in">
+
+      <div class="container d-flex flex-column align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
+        <h2> I am Lucas Robles </h2>
+        <p><span class="typed" data-typed-items="Desenvolvedor, Designer, Freelancer, Programador"></span></p>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+          <div class="col-md-6">
+
+            <div class="row justify-content-between gy-4">
+              <div class="col-lg-5">
+                <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
+              </div>
+              <div class="col-lg-7 about-info">
+                <p><strong>Nome: </strong> <span>Lucas Robles</span></p>
+                <p><strong>Profissão: </strong> <span>Full Stack Developer</span></p>
+                <p><strong>Email: </strong> <span>lucasrobles@gmail.com</span></p>
+                <p><strong>Contato: </strong> <span>(19) 99564-5377</span></p>
+              </div>
+            </div>
+
+            <div class="skills-content skills-animation">
+
+              <h5>Skills</h5>
+
+              <div class="progress">
+                <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div><!-- End Skills Item -->
+
+              <div class="progress">
+                <span class="skill"><span>CSS</span> <i class="val">40%</i></span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div><!-- End Skills Item -->
+
+              <div class="progress">
+                <span class="skill"><span>JavaScript</span> <i class="val">70%</i></span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div><!-- End Skills Item -->
+
+              <div class="progress">
+                <span class="skill"><span>Photoshop</span> <i class="val">80%</i></span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div><!-- End Skills Item -->
+
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="about-me">
+              <h4>Sobre Mim</h4>
+              <p>
+                Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Curabitur arcu erat, accumsan id
+                imperdiet et, porttitor
+                at sem. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Nulla
+                porttitor accumsan tincidunt.
+              </p>
+              <p>
+                Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Vivamus suscipit tortor eget felis
+                porttitor volutpat. Vestibulum
+                ac diam sit amet quam vehicula elementum sed sit amet dui. porttitor at sem.
+              </p>
+              <p>
+                Nulla porttitor accumsan tincidunt. Quisque velit nisi, pretium ut lacinia in, elementum id enim.
+                Nulla porttitor accumsan
+                tincidunt. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Resumo</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="resume-title">Sumário</h3>
+
+            <div class="resume-item pb-0">
+              <h4>Lucas Robles</h4>
+              <p><em>Estudante do Ensino Médio integrado ao Técnico em Informática, com interesse na área de tecnologia e desenvolvimento. Busco adquirir experiência profissional, desenvolver minhas habilidades e aprender novos conhecimentos na área de informática.</em></p>
+              <ul>
+                <li> Av. Brasil, 2000 - Pq. Residencial Nardini - Americana - SP CEP: 13465-770</li>
+                <li>(19) 3406-7273</li>
+                <li>secretaria@colegiopolitec.com.br</li>
+              </ul>
+            </div><!-- Edn Resume Item -->
+
+            <h3 class="resume-title">Educação</h3>
+            <div class="resume-item">
+              <h4>Ensino Médio + Técnico em Informática</h4>
+              <h5>Em andamento</h5>
+              <p><em>Colégio Politec</em></p>
+              <p>Ensino Médio integrado ao curso Técnico em Informática, com conhecimentos em tecnologia, programação e informática.</p>
+            </div><!-- Edn Resume Item -->
+
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="resume-title">Experiencia Profissional</h3>
+            <div class="resume-item">
+              <h5>Em andamento</h5>
+              <p><em></em></p>
+              <ul>
+                <li>Durante o curso Técnico em Informática, desenvolvo atividades e projetos</li>
+                <li>relacionados à tecnologia, programação e desenvolvimento de sistemas, </li>
+                <li>buscando colocar em prática os conhecimentos aprendidos em sala de aula.</li>
+              </ul>
+            </div><!-- Edn Resume Item -->
+
+            <div class="resume-item">
+              <h4>Habilidades</h4>
+              <p><em></em></p>
+              <ul>
+                <li>Conhecimentos básicos em informática</li>
+                <li>Programação e desenvolvimento</li>
+                <li>HTML e CSS</li>
+                <li>Lógica de programação</li>
+                <li>Facilidade para aprender</li>
+                <li>Trabalho em equipe</li>
+                <li>Organização e responsabilidade</li>
+              </ul>
+            </div><!-- Edn Resume Item -->
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Resume Section -->
+
+    <!-- Services Section -->
+<section id="services" class="services section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Serviços</h2>
+  </div><!-- End Section Title -->
+
+  <div class="container">
+
+    <div class="flip-services-grid">
+
+      <!-- CARD 1 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="flip-content">
+
+          <!-- Parte de trás -->
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-code-slash"></i>
+              <strong>Desenvolvimento Web</strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <!-- Parte da frente -->
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 01
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span>Desenvolvimento Web</span>
+                  <i class="bi bi-code-slash"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Criação de sites modernos, responsivos e funcionais.
+                </p>
+
+                <p class="flip-card-footer">
+                  HTML &nbsp; | &nbsp; CSS &nbsp; | &nbsp; JavaScript
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 2 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="flip-content">
+
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-palette"></i>
+              <strong> Marketing Digital </strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 02
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span>Marketing em Geral</span>
+                  <i class="bi bi-palette"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Logos, posts, stories, outdoors e impressos. Identidade visual e marketing completo para sua marca.
+                </p>
+
+                <p class="flip-card-footer">
+                  Post &nbsp; | &nbsp; Logo &nbsp; | &nbsp; Rede Social
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 3 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="flip-content">
+
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-window"></i>
+              <strong>Análise de Dados</strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 03
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span> Análise de Dados e Relatórios Gerenciais </span>
+                  <i class="bi bi-window"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Criação de planilhas inteligentes e gráficos dinâmicos. Relatórios gerenciais e estatísticas claras para suporte.
+                </p>
+
+                <p class="flip-card-footer">
+                  Excel &nbsp; | &nbsp; Sistemas &nbsp; | &nbsp; Word
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 4 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="flip-content">
+
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-database"></i>
+              <strong>Banco de Dados</strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 04
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span>Banco de Dados</span>
+                  <i class="bi bi-database"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Estruturação e organização de dados para seus projetos.
+                </p>
+
+                <p class="flip-card-footer">
+                  MySQL &nbsp; | &nbsp; Modelagem &nbsp; | &nbsp; SQL
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 5 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="flip-content">
+
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-tools"></i>
+              <strong>Suporte em TI</strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 05
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span>Suporte em TI</span>
+                  <i class="bi bi-tools"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Auxílio na configuração, manutenção e solução de problemas.
+                </p>
+
+                <p class="flip-card-footer">
+                  Hardware &nbsp; | &nbsp; Software &nbsp; | &nbsp; Redes
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 6 -->
+      <div class="flip-service-card" data-aos="fade-up" data-aos-delay="600">
+        <div class="flip-content">
+
+          <div class="flip-back">
+            <div class="flip-back-content">
+              <i class="bi bi-lightning-charge"></i>
+              <strong>Projetos Personalizados</strong>
+              <span>Passe o mouse para conhecer</span>
+            </div>
+          </div>
+
+          <div class="flip-front">
+
+            <div class="flip-img">
+              <div class="flip-circle flip-circle-top"></div>
+              <div class="flip-circle flip-circle-right"></div>
+              <div class="flip-circle flip-circle-bottom"></div>
+            </div>
+
+            <div class="flip-front-content">
+
+              <small class="flip-badge">
+                Serviço 06
+              </small>
+
+              <div class="flip-description">
+
+                <h3 class="flip-title">
+                  <span>Projetos Personalizados</span>
+                  <i class="bi bi-lightning-charge"></i>
+                </h3>
+
+                <p class="flip-description-text">
+                  Soluções desenvolvidas de acordo com cada projeto.
+                </p>
+
+                <p class="flip-card-footer">
+                  Planejamento &nbsp; | &nbsp; Desenvolvimento
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Portfólio</h2>
+        <p>Trabalhos feito por mim</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <img src="assets/img/portifolioNovo/Cartaz.jpg" class="img-fluid" alt="">
+              <div class="portfolio-info">
+                <a href="assets/img/portifolioNovo/Cartaz.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <img src="assets/img/portifolioNovo/PQA.png" class="img-fluid" alt="">
+              <div class="portfolio-info">
+                <a href="assets/img/portifolioNovo/PQA.png" title="Branding 2" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <img src="assets/img/portifolioNovo/Vinho.png" class="img-fluid" alt="">
+              <div class="portfolio-info">
+                <a href="assets/img/portifolioNovo/Vinho.png" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+          </div><!-- End Portfolio Container -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section accent-background">
+
+      <img src="assets/img/fundo.jpg" class="testimonials-bg" alt="">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/img/img400x400/veigh.jpg" class="testimonial-img" alt="">
+                <h3> Veigh </h3>
+                <h4> Trapper </h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Pela brecha da porta, eu vejo mil motivos de fazer dinheiro, mil maneiras de ficar famoso. Mas nada é de graça, tudo tem um preço. </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/img/kayblack.jpg" class="testimonial-img" alt="">
+                <h3> Kayblack </h3>
+                <h4> Trapper </h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Quantas vezes nossa vaidade tomou conta e falou mais alto do que as verdades?</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/img/ryu.jpg" class="testimonial-img" alt="">
+                <h3> Ryu The Runner </h3>
+                <h4> Trapper </h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Mantenho meu foco, mantenho minha fé, Eu só quero conversa se o papo for business.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/img/zlatan.jpg" class="testimonial-img" alt="">
+                <h3> LPT Zlatan </h3>
+                <h4> Trapper </h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Meu dinheiro Minhas regras, essa é a mente do Poeta.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/img/img400x400/ryu.jpg" class="testimonial-img" alt="">
+                <h3> Ryu The Runner </h3>
+                <h4> Trapper </h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Eu não posso deixar o meu bolso vazio por causa de uma vadia vazia.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contato</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="info-wrap" data-aos="fade-up" data-aos-delay="200">
+          <div class="row gy-5">
+
+            <div class="col-lg-4">
+              <div class="info-item d-flex align-items-center">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <div>
+                  <h3>Endereço</h3>
+                  <p>Av. Brasil, 2000 - Pq. Residencial Nardini - Americana - SP CEP: 13465-770</p>
+                </div>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="col-lg-4">
+              <div class="info-item d-flex align-items-center">
+                <i class="bi bi-telephone flex-shrink-0"></i>
+                <div>
+                  <h3>Telefone</h3>
+                  <p>(19) 3406-7273</p>
+                </div>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="col-lg-4">
+              <div class="info-item d-flex align-items-center">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h3>Email</h3>
+                  <p>secretaria@colegiopolitec.com.br</p>
+                </div>
+              </div>
+            </div><!-- End Info Item -->
+
+          </div>
+        </div>
+
+        <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="300">
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder="Seu Nome" required="">
+            </div>
+
+            <div class="col-md-6 ">
+              <input type="email" class="form-control" name="email" placeholder="Seu Email" required="">
+            </div>
+
+            <div class="col-md-12">
+              <input type="text" class="form-control" name="subject" placeholder="Assunto" required="">
+            </div>
+
+            <div class="col-md-12">
+              <textarea class="form-control" name="message" rows="6" placeholder="Mensagem" required=""></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              <div class="loading">Carregando</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Sua mensagem foi enviada. Obrigado!</div>
+
+              <button type="submit">Enviar Mensegem</button>
+            </div>
+
+          </div>
+        </form><!-- End Contact Form -->
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer accent-background">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">DevFolio</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href=""><i class="bi bi-twitter-x"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-linkedin"></i></a>
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
